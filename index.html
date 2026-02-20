@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Crypto Tracker</title>
+</head>
+<body>
+
+<h2>BTC Price</h2>
+<p id="price">Loading...</p>
+
+<script>
+fetch("https://api.coindesk.com/v1/bpi/currentprice.json")
+.then(r => r.json())
+.then(data => {
+document.getElementById("price").innerText =
+data.bpi.USD.rate + " USD";
+});
+</script>
+
+</body>
+</html>
